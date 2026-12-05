@@ -37,7 +37,20 @@ async def lifespan(app: FastAPI):
             )
             print(f"[Admin] Roles & permissions seeded. Default admin: admin@estateflow.com")
 
-            # Seed CRM leads if empty
+            # Auto-seed rich catalog (30 properties, builders, projects, amenities) if DB has no properties
+            if db.query(Property).count() == 0:
+                print("[Seed] Property catalog empty; running initial catalog seed...")
+                from server.database.seed import seed as seed_catalog
+                seed_catalog()
+                try:
+                    import sys
+                    sys.path.insert(0, ".")
+                    from seed_production_data import seed_enterprise_data
+                    seed_enterprise_data()
+                except Exception as seed_err:
+                    print(f"[Seed] Enterprise accounts/rules warning: {seed_err}")
+
+            # Seed CRM leads if still empty
             if db.query(Lead).count() == 0:
                 first_prop = db.query(Property).first()
                 prop_id = first_prop.id if first_prop else None
@@ -177,7 +190,7 @@ def root():
 
 
 @app.post("/api/seed")
-def run_seed(secret: str):
+def run_seed(secret: str, force: bool = False):
     """
     One-time endpoint to seed production data.
     Protected by SEED_SECRET env var.
@@ -185,27 +198,39 @@ def run_seed(secret: str):
     """
     import os
     from server.config.database import SessionLocal
+    from server.models.property import Property
+    from server.models.builder import Builder
+    from server.models.city import City
     expected = os.environ.get("SEED_SECRET", "estateflow-seed-2024")
     if secret != expected:
         raise HTTPException(status_code=403, detail="Invalid seed secret")
 
+    db = SessionLocal()
     try:
-        # Import and run the full seed script inline
+        prop_count = db.query(Property).count()
+        if prop_count == 0 or force:
+            from server.database.seed import seed as seed_catalog
+            seed_catalog()
+
         import sys
         sys.path.insert(0, ".")
         from seed_production_data import seed_enterprise_data
         seed_enterprise_data()
+
+        db.expire_all()
         return {
             "success": True,
-            "message": "Production data seeded successfully! Admin: admin@estateflow.com / Admin@123"
+            "message": "Production data seeded successfully! Admin: admin@estateflow.com / Admin@123",
+            "counts": {
+                "properties": db.query(Property).count(),
+                "builders": db.query(Builder).count(),
+                "cities": db.query(City).count(),
+            },
         }
     except Exception as e:
-        # Even if full seed fails, admin is already seeded at startup
-        return {
-            "success": False,
-            "message": f"Seed error: {str(e)}. Note: Admin account is seeded automatically on startup.",
-            "admin_credentials": {
-                "email": "admin@estateflow.com",
-                "password": "Admin@123"
-            }
-        }
+        raise HTTPException(
+            status_code=500,
+            detail=f"Seed failed: {str(e)}",
+        )
+    finally:
+        db.close()

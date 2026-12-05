@@ -72,6 +72,14 @@ def seed():
         db.query(BookingInstallment).delete()
         db.query(BookingPayment).delete()
         db.query(Booking).delete()
+
+        # Clear Lead tables before Property/Builder deletion (PostgreSQL FK safety)
+        from server.models.lead import Lead, LeadActivity, LeadNote, LeadStageHistory, LeadReminder, LeadStage, LeadSource, LeadPriority
+        db.query(LeadActivity).delete()
+        db.query(LeadNote).delete()
+        db.query(LeadStageHistory).delete()
+        db.query(LeadReminder).delete()
+        db.query(Lead).delete()
         
         db.query(PropertyAmenity).delete()
         db.query(PropertyImage).delete()
@@ -1201,12 +1209,6 @@ def seed():
 
         # ── LEADS (10 Sample Leads) ──────────────────────────────────────────
         print("Creating CRM leads...")
-        from server.models.lead import Lead, LeadActivity, LeadNote, LeadStageHistory, LeadReminder, LeadStage, LeadSource, LeadPriority
-        db.query(LeadActivity).delete()
-        db.query(LeadNote).delete()
-        db.query(LeadStageHistory).delete()
-        db.query(LeadReminder).delete()
-        db.query(Lead).delete()
 
         leads_sample = [
             {"first_name": "Vikram", "last_name": "Aditya", "email": "vikram.a@gmail.com", "phone": "+91 98200 11223", "city": "Mumbai", "locality": "Worli", "budget_max": 35000000, "stage": LeadStage.new, "source": LeadSource.website, "priority": LeadPriority.hot, "lead_score": 85, "est": 35000000},
