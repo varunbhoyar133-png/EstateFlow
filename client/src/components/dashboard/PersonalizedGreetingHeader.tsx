@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, CalendarCheck, MapPin, Target, DollarSign, Wallet, ArrowUpRight, Plus, ShieldCheck } from 'lucide-react';
+import { Sparkles, CalendarCheck, MapPin, Target, DollarSign, Wallet, Plus, ShieldCheck, Building2, Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 interface GreetingProps {
@@ -28,6 +28,7 @@ export const PersonalizedGreetingHeader: React.FC<GreetingProps> = ({
   },
 }) => {
   const navigate = useNavigate();
+  const isCustomer = userRole.toLowerCase() === 'customer';
 
   // Dynamic time-of-day greeting
   const getGreeting = () => {
@@ -40,57 +41,78 @@ export const PersonalizedGreetingHeader: React.FC<GreetingProps> = ({
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-white">
       {/* Top Bar: Time Greeting & User Name */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${isCustomer ? '' : 'border-b border-slate-800 pb-5'}`}>
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-wider mb-1">
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span>{getGreeting()}, {userName} 👋</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white tracking-tight">
-            Here's your enterprise summary today
+            {isCustomer ? "Here's your personal property portal" : "Here's your enterprise summary today"}
           </h2>
         </div>
 
         {/* Quick Action Buttons */}
         <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={() => navigate('/admin/properties/create')}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-primary hover:bg-primary-600 text-white text-xs font-bold rounded-xl transition shadow-glow-primary"
-          >
-            <Plus className="w-3.5 h-3.5" /> Add Property
-          </button>
-          <button
-            onClick={() => navigate('/admin/crm/leads')}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition border border-slate-700"
-          >
-            <Target className="w-3.5 h-3.5 text-indigo-400" /> New Lead
-          </button>
+          {isCustomer ? (
+            <>
+              <button
+                onClick={() => navigate('/properties')}
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-primary hover:bg-primary-600 text-white text-xs font-bold rounded-xl transition shadow-glow-primary"
+              >
+                <Building2 className="w-3.5 h-3.5" /> Explore Properties
+              </button>
+              <button
+                onClick={() => navigate('/dashboard/wishlist')}
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition border border-slate-700"
+              >
+                <Heart className="w-3.5 h-3.5 text-rose-400" /> My Wishlist
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                onClick={() => navigate('/admin/properties/create')}
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-primary hover:bg-primary-600 text-white text-xs font-bold rounded-xl transition shadow-glow-primary"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Property
+              </button>
+              <button
+                onClick={() => navigate('/admin/crm/leads')}
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition border border-slate-700"
+              >
+                <Target className="w-3.5 h-3.5 text-indigo-400" /> New Lead
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      {/* Today's KPI Metrics Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {[
-          { label: 'New Leads', val: metrics.newLeads, sub: 'Today', color: 'text-indigo-400', icon: Target },
-          { label: 'Site Visits', val: metrics.siteVisits, sub: 'Scheduled', color: 'text-amber-400', icon: MapPin },
-          { label: 'Bookings', val: metrics.bookings, sub: 'Confirmed', color: 'text-emerald-400', icon: CalendarCheck },
-          { label: 'Today Revenue', val: metrics.todayRevenue, sub: 'Gross Value', color: 'text-white', icon: DollarSign },
-          { label: 'Pending Settlement', val: metrics.pendingSettlement, sub: 'Escrow', color: 'text-amber-300', icon: ShieldCheck },
-          { label: 'Wallet Balance', val: metrics.walletBalance, sub: 'Available', color: 'text-emerald-400', icon: Wallet },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.label} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5 space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{item.label}</span>
-                <Icon className={`w-3.5 h-3.5 ${item.color}`} />
+      {/* Admin/Executive Today's KPI Metrics Bar */}
+      {!isCustomer && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {[
+            { label: 'New Leads', val: metrics.newLeads, sub: 'Today', color: 'text-indigo-400', icon: Target },
+            { label: 'Site Visits', val: metrics.siteVisits, sub: 'Scheduled', color: 'text-amber-400', icon: MapPin },
+            { label: 'Bookings', val: metrics.bookings, sub: 'Confirmed', color: 'text-emerald-400', icon: CalendarCheck },
+            { label: 'Today Revenue', val: metrics.todayRevenue, sub: 'Gross Value', color: 'text-white', icon: DollarSign },
+            { label: 'Pending Settlement', val: metrics.pendingSettlement, sub: 'Escrow', color: 'text-amber-300', icon: ShieldCheck },
+            { label: 'Wallet Balance', val: metrics.walletBalance, sub: 'Available', color: 'text-emerald-400', icon: Wallet },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.label} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{item.label}</span>
+                  <Icon className={`w-3.5 h-3.5 ${item.color}`} />
+                </div>
+                <p className={`text-lg font-extrabold ${item.color} font-heading`}>{item.val}</p>
+                <p className="text-[9px] text-slate-500">{item.sub}</p>
               </div>
-              <p className={`text-lg font-extrabold ${item.color} font-heading`}>{item.val}</p>
-              <p className="text-[9px] text-slate-500">{item.sub}</p>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
