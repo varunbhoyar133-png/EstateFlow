@@ -36,7 +36,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 flex items-center gap-2">
-          <span className="px-2.5 py-1 text-xs font-semibold uppercase tracking-wider rounded-lg bg-white/90 backdrop-blur-md text-text-primary shadow-sm">
+          <span className="px-2.5 py-1 text-xs font-semibold uppercase tracking-wider rounded-lg bg-white/90 backdrop-blur-md text-slate-900 shadow-sm">
             {property.property_type}
           </span>
           {property.is_featured && (
@@ -110,7 +110,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
 
         {/* Key Features Pill Bar */}
-        <div className="grid grid-cols-3 gap-2 py-2.5 px-3 bg-slate-50 rounded-xl text-xs text-text-primary border border-slate-100">
+        <div className="grid grid-cols-3 gap-2 py-2.5 px-3 bg-surface rounded-xl text-xs text-text-primary border border-border">
           {property.bedrooms ? (
             <div className="flex items-center gap-1.5 justify-center">
               <Bed className="w-4 h-4 text-primary" />
@@ -123,13 +123,13 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 justify-center border-x border-slate-200">
-            <Bath className="w-4 h-4 text-secondary" />
+          <div className="flex items-center gap-1.5 justify-center border-x border-border">
+            <Bath className="w-4 h-4 text-primary" />
             <span className="font-semibold">{property.bathrooms || 1} Bath</span>
           </div>
 
           <div className="flex items-center gap-1.5 justify-center">
-            <Maximize className="w-4 h-4 text-accent" />
+            <Maximize className="w-4 h-4 text-champagne" />
             <span className="font-semibold">{property.area_sqft || 0} sqft</span>
           </div>
         </div>
@@ -154,7 +154,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               className={`px-3 py-2 text-xs font-medium rounded-xl border transition-all ${
                 isCompared
                   ? 'bg-primary-50 border-primary text-primary font-semibold'
-                  : 'border-border text-text-secondary hover:bg-slate-50'
+                  : 'border-border text-text-secondary hover:bg-surface'
               }`}
             >
               {isCompared ? 'Compared' : '+ Compare'}

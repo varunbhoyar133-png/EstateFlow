@@ -23,64 +23,64 @@ export const SearchBar: React.FC = () => {
   return (
     <form
       onSubmit={handleSearch}
-      className="bg-white/95 backdrop-blur-xl p-3 md:p-4 rounded-3xl shadow-hover border border-white/40 max-w-4xl mx-auto space-y-3"
+      className="bg-card/95 backdrop-blur-xl p-3 md:p-4 rounded-3xl shadow-hover border border-border max-w-4xl mx-auto space-y-3 text-text-primary"
     >
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         {/* City Input */}
-        <div className="flex items-center gap-2 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl">
+        <div className="flex items-center gap-2 px-3 py-2.5 bg-surface border border-border rounded-2xl">
           <MapPin className="w-5 h-5 text-primary shrink-0" />
-          <div className="flex-1">
+          <div className="flex-1 text-left">
             <span className="block text-[10px] font-semibold text-text-secondary uppercase">City</span>
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full bg-transparent text-xs font-medium text-text-primary focus:outline-none cursor-pointer"
+              className="w-full bg-surface text-xs font-medium text-text-primary focus:outline-none cursor-pointer"
             >
-              <option value="">All Cities</option>
-              <option value="Mumbai">Mumbai</option>
-              <option value="Pune">Pune</option>
-              <option value="Bangalore">Bangalore</option>
-              <option value="Hyderabad">Hyderabad</option>
-              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="" className="bg-card text-text-primary">All Cities</option>
+              <option value="Mumbai" className="bg-card text-text-primary">Mumbai</option>
+              <option value="Pune" className="bg-card text-text-primary">Pune</option>
+              <option value="Bangalore" className="bg-card text-text-primary">Bangalore</option>
+              <option value="Hyderabad" className="bg-card text-text-primary">Hyderabad</option>
+              <option value="Delhi NCR" className="bg-card text-text-primary">Delhi NCR</option>
             </select>
           </div>
         </div>
 
         {/* Property Type */}
-        <div className="flex items-center gap-2 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl">
-          <Home className="w-5 h-5 text-secondary shrink-0" />
-          <div className="flex-1">
+        <div className="flex items-center gap-2 px-3 py-2.5 bg-surface border border-border rounded-2xl">
+          <Home className="w-5 h-5 text-primary shrink-0" />
+          <div className="flex-1 text-left">
             <span className="block text-[10px] font-semibold text-text-secondary uppercase">Type</span>
             <select
               value={propertyType}
               onChange={(e) => setPropertyType(e.target.value)}
-              className="w-full bg-transparent text-xs font-medium text-text-primary focus:outline-none cursor-pointer capitalize"
+              className="w-full bg-surface text-xs font-medium text-text-primary focus:outline-none cursor-pointer capitalize"
             >
-              <option value="">All Types</option>
-              <option value="apartment">Apartment</option>
-              <option value="villa">Villa</option>
-              <option value="penthouse">Penthouse</option>
-              <option value="plot">Plot</option>
-              <option value="studio">Studio</option>
+              <option value="" className="bg-card text-text-primary">All Types</option>
+              <option value="apartment" className="bg-card text-text-primary">Apartment</option>
+              <option value="villa" className="bg-card text-text-primary">Villa</option>
+              <option value="penthouse" className="bg-card text-text-primary">Penthouse</option>
+              <option value="plot" className="bg-card text-text-primary">Plot</option>
+              <option value="studio" className="bg-card text-text-primary">Studio</option>
             </select>
           </div>
         </div>
 
         {/* Max Budget */}
-        <div className="flex items-center gap-2 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl">
-          <DollarSign className="w-5 h-5 text-accent shrink-0" />
-          <div className="flex-1">
+        <div className="flex items-center gap-2 px-3 py-2.5 bg-surface border border-border rounded-2xl">
+          <DollarSign className="w-5 h-5 text-champagne shrink-0" />
+          <div className="flex-1 text-left">
             <span className="block text-[10px] font-semibold text-text-secondary uppercase">Max Budget</span>
             <select
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
-              className="w-full bg-transparent text-xs font-medium text-text-primary focus:outline-none cursor-pointer"
+              className="w-full bg-surface text-xs font-medium text-text-primary focus:outline-none cursor-pointer"
             >
-              <option value="">Any Budget</option>
-              <option value="10000000">₹1 Crore</option>
-              <option value="20000000">₹2 Crore</option>
-              <option value="30000000">₹3 Crore</option>
-              <option value="50000000">₹5 Crore+</option>
+              <option value="" className="bg-card text-text-primary">Any Budget</option>
+              <option value="10000000" className="bg-card text-text-primary">₹1 Crore</option>
+              <option value="20000000" className="bg-card text-text-primary">₹2 Crore</option>
+              <option value="30000000" className="bg-card text-text-primary">₹3 Crore</option>
+              <option value="50000000" className="bg-card text-text-primary">₹5 Crore+</option>
             </select>
           </div>
         </div>
